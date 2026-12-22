@@ -62,12 +62,19 @@ and use images from `images/cs/` (WebP, 800w + 1600w).
 
 ## Technology Stack
 
-- HTML5
-- CSS3 (Webflow-generated)
-- JavaScript
-- jQuery
-- Spline 3D
-- Google Fonts (Libre Barcode 39)
+Plain static files with no framework and no third-party requests (except one YouTube embed on Next Retail).
+
+- `css/site.css`: site styles. `css/case-study.css`: the newer case studies.
+- `js/site.js`: scroll reveals, marquees, looping videos, lightbox. No dependencies.
+- `js/hero.js`: the 3D heroes (three.js), built from `src/hero.js`. Scene data and posters are in `heroes/`.
+- `fonts/`: self-hosted WOFF2. `videos/`: AV1 with an H.264 fallback.
+
+After editing `src/hero.js` or `tools/build_case_studies.py`:
+
+```
+npm install
+npm run build
+```
 
 ## Design Philosophy
 

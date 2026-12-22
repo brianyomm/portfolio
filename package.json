@@ -1,0 +1,12 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "description": "Build tools only; the site itself is static files.",
+  "scripts": {
+    "build": "esbuild src/hero.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=js/hero.js && python3 tools/build_case_studies.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
