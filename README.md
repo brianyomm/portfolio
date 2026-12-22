@@ -62,7 +62,7 @@ and use images from `images/cs/` (WebP, 800w + 1600w).
 
 ## Technology Stack
 
-Plain static files with no framework and no third-party requests (except one YouTube embed on Next Retail).
+Plain static files with no framework and no third-party requests.
 
 - `css/site.css`: site styles. `css/case-study.css`: the newer case studies.
 - `js/site.js`: scroll reveals, marquees, looping videos, lightbox. No dependencies.
