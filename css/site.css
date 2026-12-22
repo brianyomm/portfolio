@@ -2046,7 +2046,8 @@ img.img-100 {
 
 /* ---------- poster mosaic (passion) ----------
    18 tiles, 6 of them 2x2 = 36 cells, so 6, 4 and 2 columns all fill with no holes.
-   Adding, removing or reordering tiles means rechecking that packing. */
+   Adding, removing or reordering tiles means rechecking that packing.
+   js/mosaic.js resizes the tiles on hover. */
 .mosaic-wrap {
   container-type: inline-size;
 }
@@ -2079,16 +2080,6 @@ img.img-100 {
 .mosaic-tile:focus-visible {
   outline: 3px solid var(--black, #000);
   outline-offset: -3px;
-}
-/* js/site.js sets the transforms: hovered tile grows, its neighbours shrink */
-@media (prefers-reduced-motion: no-preference) {
-  .mosaic-tile {
-    transform-origin: 0 0;
-    transition: transform 0.5s cubic-bezier(0.17, 0.84, 0.44, 1);
-  }
-  .mosaic-tile.is-active {
-    z-index: 1;
-  }
 }
 @media screen and (max-width: 991px) {
   .mosaic {

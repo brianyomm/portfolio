@@ -1,4 +1,4 @@
-// Site behaviour: scroll reveals, scroll-linked motion, looping videos, poster mosaic, lightbox. No dependencies.
+// Site behaviour: scroll reveals, scroll-linked motion, looping videos, lightbox. No dependencies.
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const all = (s) => [...document.querySelectorAll(s)];
@@ -68,74 +68,6 @@
     all('[data-fx~="pop"]').forEach((el) => el.addEventListener('click', () =>
       el.animate({ scale: [1, 0.75, 1.12, 0.96, 1] }, { duration: 700, easing: 'ease-out' })));
   }
-
-  // Poster mosaic: the hovered (or keyboard-focused) tile grows and the tiles around it shrink to make room.
-  // Neighbours only ever shrink inside their own cell, so nothing overlaps and the hover target can't flicker.
-  all('.mosaic').forEach((grid) => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const tiles = [...grid.children];
-    let active = null;
-
-    const reset = () => {
-      active = null;
-      tiles.forEach((t) => { t.style.transform = ''; t.classList.remove('is-active'); });
-    };
-
-    const focusTile = (tile) => {
-      if (tile === active) return;
-      active = tile;
-      const W = grid.clientWidth, H = grid.clientHeight;
-      const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
-      // offset* ignores transforms, so these are always the resting boxes
-      const box = (t) => ({ x: t.offsetLeft, y: t.offsetTop, w: t.offsetWidth, h: t.offsetHeight });
-      const small = box(tiles.find((t) => !t.classList.contains('mosaic-lg')));
-      const a = box(tile);
-
-      // Growth in small-tile units: 0.7 split over both sides, or 0.42 on one side at the grid's edge
-      const room = (pos, size, total) => {
-        const start = pos > 2, end = pos + size < total - 2;
-        return start && end ? 0.7 : start || end ? 0.42 : 0;
-      };
-      const k = 1 + Math.min(room(a.x, a.w, W) * small.w / a.w, room(a.y, a.h, H) * small.h / a.h);
-      const place = (pos, size, total) =>
-        Math.max(0, Math.min(total - size * k, pos - size * (k - 1) / 2));
-      const big = { x: place(a.x, a.w, W), y: place(a.y, a.h, H), w: a.w * k, h: a.h * k };
-
-      tiles.forEach((t) => {
-        t.classList.toggle('is-active', t === tile);
-        if (t === tile) {
-          t.style.transform = `translate(${big.x - a.x}px, ${big.y - a.y}px) scale(${k})`;
-          return;
-        }
-        const b = box(t);
-        // Space left beside the grown tile on each axis, on the side this tile sits
-        const fit = (pos, size, aPos, aSize, bigPos, bigSize) =>
-          pos >= aPos + aSize ? { s: (pos + size - bigPos - bigSize - gap) / size, far: 1 }
-          : pos + size <= aPos ? { s: (bigPos - gap - pos) / size, far: 0 }
-          : { s: 0, far: (pos + size / 2 - aPos) / aSize };
-        const fx = fit(b.x, b.w, a.x, a.w, big.x, big.w);
-        const fy = fit(b.y, b.h, a.y, a.h, big.y, big.h);
-        const s = Math.min(1, Math.max(fx.s, fy.s));
-        if (s > 0.999) { t.style.transform = ''; return; }
-        // Shrink towards the side away from the grown tile
-        const ox = Math.min(1, Math.max(0, fx.far)), oy = Math.min(1, Math.max(0, fy.far));
-        t.style.transform = `translate(${b.w * (1 - s) * ox}px, ${b.h * (1 - s) * oy}px) scale(${s})`;
-      });
-    };
-
-    const tileOf = (ev) => ev.target.closest('.mosaic-tile');
-    grid.addEventListener('pointerover', (ev) => {
-      const t = tileOf(ev);
-      if (t && ev.pointerType === 'mouse') focusTile(t);
-    });
-    grid.addEventListener('pointerleave', reset);
-    grid.addEventListener('focusin', (ev) => {
-      const t = tileOf(ev);
-      if (t && t.matches(':focus-visible')) focusTile(t);
-    });
-    grid.addEventListener('focusout', reset);
-    addEventListener('resize', reset);
-  });
 
   // Lightbox (without JS it's a plain link to the image)
   all('a[data-lightbox]').forEach((a) => a.addEventListener('click', (ev) => {
