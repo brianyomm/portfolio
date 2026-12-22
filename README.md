@@ -1,4 +1,4 @@
-# Brian Yom - Portfolio 2024
+# Brian Yom - Portfolio
 
 A multi-disciplinary designer's portfolio showcasing unforgettable digital experiences that blend creativity with functionality.
 
@@ -7,6 +7,26 @@ A multi-disciplinary designer's portfolio showcasing unforgettable digital exper
 Over the past decade, I've embarked on a mission to craft work that solves problems and ignites emotions. This journey has been marked by collaboration, continuous learning, and partnerships with global brands. Through thousands of pixels and a relentless pursuit of transcendent design, I strive to transform ideas into unforgettable digital experiences.
 
 ## Featured Work
+
+### Floward
+**Tags:** Founder, Branding, UI/UX, Full stack, AI
+Founding an AI studio for local service businesses: brand, marketing site, the Floward Desk app and an outreach engine.
+
+### Best Home Fashion
+**Tags:** E-commerce, Shopify, UI/UX, Ops tooling
+Shopify storefront, the EZ Daze single-product store, and a Telegram warehouse bot.
+
+### Window Designs by Powers
+**Tags:** Web design, UI/UX, Front end, SEO
+Website for a family-owned drapery showroom in Northvale, NJ.
+
+### Buildsheet
+**Tags:** Product, 3D/WebGL, Front end, Data
+A sourced, shareable car build visualizer.
+
+### PPC Decision Engine
+**Tags:** Data product, Dashboard, Automation
+A daily, human-approved decision engine for an Amazon seller (client anonymized, demo data only).
 
 ### Ping Station
 **Tags:** UI/UX, Branding, Interior Design
@@ -27,6 +47,18 @@ Complete digital retail experience from brand identity to implementation.
 ### Passion Projects
 **Tags:** 3D, Graphic Design
 Personal explorations in 3D modeling, graphic design, and visual storytelling.
+
+## Editing the newer case studies
+
+`work-floward.html`, `work-bhf.html`, `work-powers.html`, `work-buildsheet.html` and `work-ppc-engine.html`
+are generated. Edit the content in `tools/build_case_studies.py`, then run:
+
+```
+python3 tools/build_case_studies.py
+```
+
+They reuse the head, navbar and footer of `work-nextretail.html`, add `css/case-study.css`,
+and use images from `images/cs/` (WebP, 800w + 1600w).
 
 ## Technology Stack
 
@@ -63,4 +95,4 @@ Primary: `#f85303` (Orange)
 
 ## License
 
-© 2024 Brian Yom. All rights reserved.
+© 2026 Brian Yom. All rights reserved.
