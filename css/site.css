@@ -1374,9 +1374,6 @@ figcaption {
   max-width: 100%;
   height: 65vh;
 }
-.grid-cars {
-  grid-template-columns: 1fr 1fr 1fr;
-}
 .pd-logo-other,
 .pd-right-other {
   justify-content: center;
@@ -1484,9 +1481,6 @@ figcaption {
   }
   .work-absolute-wrap {
     width: 40vw;
-  }
-  .grid-cars {
-    grid-template-columns: 1fr 1fr;
   }
 }
 @media screen and (max-width: 767px) {
@@ -1904,11 +1898,6 @@ figcaption {
     height: 45vh;
     top: 0px;
   }
-  .grid-cars {
-    gap: 4px;
-    z-index: 999;
-    grid-template-columns: 1fr;
-  }
   .pd-right-other {
     gap: 0px;
     aspect-ratio: auto;
@@ -2052,6 +2041,58 @@ img.img-100 {
 @keyframes bob {
   66% {
     transform: translateY(6.9px);
+  }
+}
+
+/* ---------- poster mosaic (passion) ----------
+   18 tiles, 6 of them 2x2 = 36 cells, so 6, 4 and 2 columns all fill with no holes.
+   Adding, removing or reordering tiles means rechecking that packing. */
+.mosaic-wrap {
+  container-type: inline-size;
+}
+.mosaic {
+  --cols: 6;
+  --gap: 8px;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  /* rows follow the posters' 8:11 shape */
+  grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 11 / 8);
+  grid-auto-flow: dense;
+}
+.mosaic-tile {
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.mosaic-lg {
+  grid-area: span 2 / span 2;
+}
+.mosaic-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.17, 0.84, 0.44, 1);
+}
+.mosaic-tile:focus-visible {
+  outline: 3px solid var(--black, #000);
+  outline-offset: -3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mosaic-tile:hover img {
+    transform: scale(1.04);
+  }
+}
+@media screen and (max-width: 991px) {
+  .mosaic {
+    --cols: 4;
+  }
+}
+@media screen and (max-width: 479px) {
+  .mosaic {
+    --cols: 2;
+    --gap: 4px;
   }
 }
 
