@@ -66,6 +66,7 @@ Plain static files with no framework and no third-party requests.
 
 - `css/site.css`: site styles. `css/case-study.css`: the newer case studies.
 - `js/site.js`: scroll reveals, marquees, looping videos, lightbox. No dependencies.
+- `js/mosaic.js`: the hover-to-grow poster mosaic on the passion page.
 - `js/hero.js`: the 3D heroes (three.js), built from `src/hero.js`. Scene data and posters are in `heroes/`.
 - `fonts/`: self-hosted WOFF2. `videos/`: AV1 with an H.264 fallback.
 
