@@ -104,6 +104,25 @@
 .nr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
 .nr-pair .nr-media img { aspect-ratio: 16 / 9; object-fit: cover; }
 
+/* 360° room */
+.nr-room-frame { aspect-ratio: 16 / 9; background: #000; }
+.nr-room .nr-room-frame img { height: 100%; object-fit: cover; }
+.nr-room-view { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.nr-room-view:not(:has(canvas)) { display: none; }
+.nr-room-view:active { cursor: grabbing; }
+.nr-room-view canvas { display: block; width: 100%; height: 100%; }
+.nr-room-view:focus-visible { outline: 3px solid var(--oj); outline-offset: -3px; }
+.nr-room button { font: 400 14px/1.2 var(--nr-body); letter-spacing: .06em; text-transform: uppercase; color: #000; background: #fff; cursor: pointer; }
+.nr-room button:hover, .nr-room button[aria-pressed="true"] { background: var(--oj); }
+.nr-room button:focus-visible { outline: 3px solid var(--blu); outline-offset: 2px; position: relative; z-index: 1; }
+.nr-room .nr-room-start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-height: 56px; padding: 0 28px; border: var(--nr-line); border-radius: 28px; white-space: nowrap; }
+.nr-room .nr-room-start:focus-visible { position: absolute; }
+.nr .nr-room-status { position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border: var(--nr-line); border-radius: 24px; background: #fff; font-size: 14px; line-height: 1.2; pointer-events: none; }
+.nr-room-status:empty { display: none; }
+.nr-room-spots { display: grid; grid-template-columns: repeat(4, 1fr); border: var(--nr-line); border-top: 0; }
+.nr-room-spots button { min-height: 52px; padding: 8px; border: 0; border-right: var(--nr-line); border-radius: 0; }
+.nr-room-spots button:last-child { border-right: 0; }
+
 /* Results */
 .nr-results { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--nr-line); border-bottom: var(--nr-line); }
 .nr-results li { padding: 24px 20px 28px; border-right: var(--nr-line); }
@@ -138,6 +157,10 @@
   .nr-tall .nr-copy { grid-column: 1 / -1; margin-top: 8px; }
 }
 @media (max-width: 560px) {
+  .nr-room-frame { aspect-ratio: 4 / 5; }
+  .nr-room-spots { grid-template-columns: 1fr 1fr; }
+  .nr-room-spots button:nth-child(2) { border-right: 0; }
+  .nr-room-spots button:nth-child(-n+2) { border-bottom: var(--nr-line); }
   .nr-pair { grid-template-columns: 1fr; gap: 16px; }
   .nr-grid { grid-template-columns: 1fr; gap: 40px; }
 }
