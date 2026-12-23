@@ -3,10 +3,12 @@
 (() => {
   const GROW_SMALL = 1.5, GROW_LARGE = 1.35; // size of the hovered tile
   const KEEP_SHAPE = 1, KEEP_SIZE = 0.35;    // how hard the other tiles resist cropping / resizing
+  const HOVER_DELAY = 70;                    // ms the pointer must stay on a tile before it grows
   const SPEED = 110;                         // ms, smaller is snappier
 
   const grid = document.querySelector('.mosaic');
   if (!grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (getComputedStyle(grid).display !== 'grid') return; // stylesheet missing or out of date: leave the page alone
   const tiles = [...grid.children];
 
   // Which walls exist. Each tile side (left, right, top, bottom) points at a shared wall.
@@ -129,6 +131,7 @@
     cancelAnimationFrame(frame);
     frame = 0; active = -1; pos = null;
     grid.style.height = '';
+    grid.classList.remove('is-live');
     tiles.forEach((t) => { t.style.cssText = ''; });
   };
 
@@ -140,7 +143,10 @@
   });
 
   const step = (now) => {
-    const ease = 1 - Math.exp(-Math.min(50, now - last) / SPEED);
+    // Only compare frame times with each other. A frame's time can be earlier than performance.now(),
+    // which would make the step negative and run the animation backwards.
+    const elapsed = last ? Math.min(50, Math.max(0, now - last)) : 16;
+    const ease = 1 - Math.exp(-elapsed / SPEED);
     last = now;
     let moving = 0;
     pos = pos.map((v, i) => {
@@ -164,16 +170,28 @@
     if (!pos) {
       measure();
       grid.style.height = `${grid.getBoundingClientRect().height}px`;
+      // Stops being a CSS grid while tiles are placed by hand: Firefox would add the grid offset on top of ours
+      grid.classList.add('is-live');
       pos = [...walls.rest];
+      draw(); // same frame as the switch, so the tiles are never unplaced
     }
     active = i;
     target = i < 0 ? walls.rest : layouts[i];
-    if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+    if (!frame) { last = 0; frame = requestAnimationFrame(step); }
   };
 
   // Pick the tile under the pointer from where the tiles are settling, not from their mid-animation positions,
   // and only when the pointer really moved over the grid: tiles sliding under a still pointer change nothing.
-  let seenX = -1, seenY = -1, pickedX = 0, pickedY = 0;
+  let seenX = -1, seenY = -1, pickedX = 0, pickedY = 0, next = -1, timer = 0;
+  const tileAtPointer = () => {
+    const x = (seenX + gap / 2) / unitX, y = (seenY + gap / 2) / unitY;
+    const at = active < 0 ? walls.rest : target;
+    return cells.findIndex((_, n) => {
+      const [l, r, u, d] = walls.side.slice(n * 4, n * 4 + 4).map((w) => at[w]);
+      return x >= l && x < r && y >= u && y < d;
+    });
+  };
+  const cancel = () => { clearTimeout(timer); next = -1; };
   const track = (ev) => {
     if (ev.pointerType !== 'mouse') return;
     if (!pos) measure();
@@ -181,25 +199,31 @@
     const px = ev.clientX - box.left, py = ev.clientY - box.top;
     if (active >= 0 && Math.hypot(px - seenX, py - seenY) < 1) return;
     seenX = px; seenY = py;
-    const x = (px + gap / 2) / unitX, y = (py + gap / 2) / unitY;
-    const at = active < 0 ? walls.rest : target;
-    const i = cells.findIndex((_, n) => {
-      const [l, r, u, d] = walls.side.slice(n * 4, n * 4 + 4).map((w) => at[w]);
-      return x >= l && x < r && y >= u && y < d;
-    });
+    const i = tileAtPointer();
+    if (i === active) { cancel(); return; }
     // Ignore a few px of jitter right after a switch, in case the new tile grew away from the pointer
-    if (i < 0 || (active >= 0 && Math.hypot(px - pickedX, py - pickedY) < 12)) return;
-    if (i !== active) { pickedX = px; pickedY = py; }
-    focusTile(i);
+    if (i < 0 || i === next || (active >= 0 && Math.hypot(px - pickedX, py - pickedY) < 12)) return;
+    // Wait a moment, so tiles the pointer only crosses don't grow over the one it is heading for
+    cancel();
+    next = i;
+    timer = setTimeout(() => {
+      next = -1;
+      pickedX = seenX; pickedY = seenY;
+      focusTile(i);
+    }, HOVER_DELAY);
   };
+  // Work the layouts out ahead of time so the first hover doesn't stall
+  const warmUp = () => { if (!pos) measure(); };
+  if (window.requestIdleCallback) requestIdleCallback(warmUp, { timeout: 2000 }); else setTimeout(warmUp, 300);
+
   grid.addEventListener('pointerover', track);
   grid.addEventListener('pointermove', track);
-  grid.addEventListener('pointerleave', () => focusTile(-1));
+  grid.addEventListener('pointerleave', () => { cancel(); focusTile(-1); });
   grid.addEventListener('focusin', (ev) => {
     const t = ev.target.closest('.mosaic-tile');
     if (t && t.matches(':focus-visible')) focusTile(tiles.indexOf(t));
   });
   grid.addEventListener('focusout', () => focusTile(-1));
   let width = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (pos) release(); } });
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; cancel(); if (pos) release(); } });
 })();
