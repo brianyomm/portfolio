@@ -85,6 +85,52 @@ def note(text):
     return f'<p class="cs-note cs-wrap">{text}</p>'
 
 
+def grid(items, cap="", cols=3):
+    """Grid of images/cs/<name>.webp, cropped to one shape."""
+    imgs = ""
+    for name, alt in items:
+        w, h = dims(f"images/cs/{name}.webp")
+        imgs += (f'<img src="images/cs/{name}.webp" width="{w}" height="{h}" loading="lazy" '
+                 f'decoding="async" alt="{html.escape(alt)}"/>')
+    c = f"<figcaption>{cap}</figcaption>" if cap else ""
+    return f'<figure class="cs-figure cs-wrap"><div class="cs-grid cs-grid-{cols}">{imgs}</div>{c}</figure>'
+
+
+def pair(a, b, cap="", cls=""):
+    """Two images/cs/<name>.webp side by side, uncropped."""
+    imgs = ""
+    for name, alt in (a, b):
+        w, h = dims(f"images/cs/{name}.webp")
+        imgs += (f'<img src="images/cs/{name}.webp" width="{w}" height="{h}" loading="lazy" '
+                 f'decoding="async" alt="{html.escape(alt)}"/>')
+    c = f"<figcaption>{cap}</figcaption>" if cap else ""
+    return f'<figure class="cs-figure cs-wrap"><div class="cs-duo {cls}">{imgs}</div>{c}</figure>'
+
+
+def scrollers(items, cap=""):
+    """Full-page screenshots in fixed-height windows the reader can scroll."""
+    out = ""
+    for name, label, alt in items:
+        w, h = dims(f"images/cs/{name}.webp")
+        out += (f'<div><p class="cs-kicker">{label}</p><div class="cs-scroll" tabindex="0" role="region" '
+                f'aria-label="{html.escape(label)}, scrollable screenshot"><img src="images/cs/{name}.webp" width="{w}" '
+                f'height="{h}" loading="lazy" decoding="async" alt="{html.escape(alt)}"/></div></div>')
+    c = f"<figcaption>{cap}</figcaption>" if cap else ""
+    return f'<figure class="cs-figure cs-wrap"><div class="cs-duo">{out}</div>{c}</figure>'
+
+
+def video(name, poster, w, h, label, cap=""):
+    """Looping clip; js/site.js plays it only while it is on screen."""
+    c = f"<figcaption>{cap}</figcaption>" if cap else ""
+    return (f'<figure class="cs-figure cs-wrap"><video data-loop muted loop playsinline preload="none" '
+            f'poster="{poster}" width="{w}" height="{h}" aria-label="{html.escape(label)}">'
+            f'<source src="videos/{name}.mp4" type="video/mp4"></video>{c}</figure>')
+
+
+def part(title, sub):
+    return f'<div class="cs-part cs-wrap"><h2>{title}</h2><p>{sub}</p></div>'
+
+
 def p(*paras):
     return "".join(f"<p>{x}</p>" for x in paras)
 
@@ -305,9 +351,167 @@ PAGES.append(dict(
     ]),
 ))
 
+PAGES.append(dict(
+    file="work-imperfect.html", title="IMPERFECT", barcode="imperfect",
+    meta_title="Imperfect — Case Study · Brian Yom",
+    desc="Imperfect: a clothing brand by a recovering perfectionist. Identity, garments, posters and street campaign built around one line: imperfect is okay.",
+    og="images/cs/og-imperfect.jpg",
+    kicker="Personal brand", years="2022 → 2023",
+    lede="A clothing brand from a struggling perfectionist. Imperfect is a reminder, to me first, that being imperfect is perfectly okay.",
+    tags=["FASHION", "BRANDING", "GRAPHIC DESIGN", "ART DIRECTION"],
+    facts=[("Role", "Founder &amp; creative"), ("Timeline", "2022 – 2023"),
+           ("Scope", "Identity, garments, posters, social"), ("The line", "“Imperfect is okay”")],
+    cover=("imperfect-wall", "Six blue and white Imperfect posters pasted on a street wall as someone walks past"),
+    body=lambda: "".join([
+        block("01", "Why I made it", p(
+            "I've struggled with perfectionism for as long as I can remember. The fear of failing was so numbing that it kept me from moving forward. Something had to change.",
+            "So I made a brand about it. Imperfect started as a way to cope, and as a reminder for anyone else stuck in the same loop: <strong>creativity starts when you let go of the standards you think you have to meet.</strong>")),
+        block("02", "The “perfect” logo", p(
+            "Designing the perfect logo for a brand called Imperfect is a funny brief. One minute it's great. The next day it's “what was I thinking?!”",
+            "I kept coming back to boxes. We're told to be like this and look like this, each of us a perfect little box stacked against the next. So I took the box apart. I let go of the straight lines and let them flow, until the shape felt natural yet strangely artificial.")),
+        pair(("imperfect-logo", "Imperfect logo: a white lowercase i on a warped blue square"),
+             ("imperfect-blue", "Poster titled Reasons Why, Blue?, explaining the brand color #000DFF"),
+             "The mark, and a “Reasons why” poster explaining the color.", "cs-even"),
+        block("03", "Why blue", p(
+            "Blue reminds us of the sky and the sea, which feel open and free. I wanted the brand to have that calm: a space where we can talk about our imperfections without judgment.",
+            "One color does nearly all the work, <strong>#000DFF</strong>. Look closely and you'll find it all over this site too.")),
+        palette([("Imperfect blue", "#000DFF"), ("Black", "#0B0B0D"), ("White", "#FFFFFF")]),
+        block("04", "Wear the reminder", p(
+            "The collection is simple: hoodies, a crewneck, a tee, a cap and a tote. The wordmark sits small on the chest, so the reminder is mostly for the person wearing it. The back of the “Pursuit of Imperfection” hoodie says it louder, with a row of squares that slowly lose their shape.")),
+        grid([("imperfect-hoodie", "White Imperfect hoodie worn on a staircase, with blue scribbles drawn over the photo"),
+              ("imperfect-hoodie-back", "Back of the black Pursuit of Imperfection hoodie in a taped-up instant photo"),
+              ("imperfect-crewneck", "Black Imperfect crewneck in front of a blue brush stroke"),
+              ("imperfect-tee", "White Imperfect tee on a poster ringed with the words imperfect is okay"),
+              ("imperfect-cap", "Black Imperfect cap, with brand posters on the shelf behind"),
+              ("imperfect-tote", "Canvas Imperfect tote bag held up against deep blue")]),
+        block("05", "Out in the world", p(
+            "The art direction follows the same rule as the logo: start clean, then mess it up. Photos get scribbled on, posters get torn and taped, and type wanders off the grid.",
+            "The flyer goes furthest. It crosses out its own headline, corrects its own spelling, and has tear-off tabs so you can take the reminder with you.")),
+        grid([("imperfect-busstop", "Imperfect is okay ad in a bus stop"),
+              ("imperfect-flyer", "Handwritten Imperfect is okay flyer with tear-off tabs stapled to a pole"),
+              ("imperfect-poster-couch", "Imperfect is okay poster of a woman in a white hoodie on a blue couch"),
+              ("imperfect-posters", "Stacks of printed Imperfect posters on the floor")],
+             "Bus stop, telephone pole and poster concepts.", cols=4),
+        block("", "The reminder", p(
+            "There is beauty in imperfection, and perfection simply does not exist. I made this brand to remind myself of that, and hopefully a few other people too. <strong>Everyone is imperfect, and that's okay.</strong>")),
+    ]),
+))
+
+PAGES.append(dict(
+    file="work-sojo.html", title="SOJO SPA CLUB", barcode="sojo",
+    meta_title="SoJo Spa Club — Case Study · Brian Yom",
+    desc="Two websites for SoJo Spa Club, a 140,000 sq ft Korean spa facing Manhattan: a 25-page site designed and built in two weeks, then a WordPress rebuild on Azure.",
+    og="images/cs/og-sojo.jpg",
+    kicker="Client work · two sites", years="2017 → 2018",
+    lede="SoJo is a 140,000 sq ft Korean spa in Edgewater, NJ, looking out over Manhattan. I was the only designer and developer on its website, twice: a temporary site for the grand opening, then the WordPress site that replaced it.",
+    tags=["WEB DESIGN", "UIUX", "FRONT END", "WORDPRESS", "AZURE"],
+    facts=[("Role", "Sole designer &amp; developer"), ("Timeline", "2017 – 2018"),
+           ("Stack", "Bootstrap, then WordPress on Microsoft Azure with Akamai CDN"), ("Scope", "Design, build, hosting, launch")],
+    cover=("sojo-devices", "SoJo Spa Club website on a desktop, laptop, tablet and phone"),
+    body=lambda: "".join([
+        block("", "Fake it till you make it", p(
+            "Let me be clear: I wasn't a developer by trade. I'd built personal projects with Bootstrap and knew the basics. Then a luxury spa needed a full website before its grand opening, and I jumped in.")),
+        part("Part I", "Two weeks to opening day"),
+        stats([("25", "pages, designed and built in two weeks"),
+               ("222", "hours of work, fueled by 4 gallons of coffee"),
+               ("500+", "daily visitors once it was live")]),
+        block("01", "The challenge", ul(
+            "<strong>Environment.</strong> The site had to run on a custom CMS from a local payment company. Files went up to an Azure server by FTP, and code was published through the CMS.",
+            "<strong>Time.</strong> Fourteen days, minus one for final review, left about two pages a day.",
+            "<strong>Assets.</strong> The photos were mediocre at best, so retouching and cropping had to fit in the schedule too.",
+            "<strong>Audience.</strong> Many visitors knew little or nothing about Korean bathhouses. The site had to explain how it works and still feel like a luxury spa.")),
+        block("02", "Process", p(
+            "I pulled references from four years of saved Pinterest boards, narrowed them to a few directions, and used the client's feedback to shape low-fidelity mockups. A fellow RISD alum had designed the spa's signs and print, which gave me a strong foundation to build on.",
+            "The structure was simple: every page explains an amenity or admission, then points to booking or more detail.")),
+        pair(("sojo-research", "Pinterest board of website references"),
+             ("sojo-sitemap", "SoJo sitemap showing seven main sections and the footer links"),
+             "References and the sitemap."),
+        block("03", "The secret weapon", p(
+            "What made the deadline possible was a CSS library I'd built up over years of personal projects. I already knew every class I needed, so I could put the structure up first and style it after. It's the only reason I said yes.",
+            "After 222 hours and 134 emails, the site was live. Time to sleep.")),
+        part("Part II", "Doing it properly"),
+        stats([("26", "pages on WordPress"),
+               ("450+", "hours over three months"),
+               ("0", "prior experience with WordPress or Azure")]),
+        block("04", "Why rebuild", p(
+            "A year in, the CMS was slowing everyone down. Fixing one sentence meant copying code out of a tiny input box, editing it somewhere else and pasting it back. The team needed a site they could update without a developer.",
+            "WordPress fit: it runs on Azure, it scales, and it has a plugin for nearly everything. I'd never used it, so I set up a local copy and learned.")),
+        block("05", "Building blocks for the team", p(
+            "I started from a theme close to the first site instead of writing one from scratch in PHP. Then I built reusable modules in WPBakery, such as pricing cards, content rows and image blocks, with custom HTML and CSS where the presets fell short. Anyone on the team could put a page together from them.")),
+        video("sojo-wpbakery", "images/cs/sojo-wpbakery-poster.webp", 1280, 660,
+              "Screen recording of building a page in WPBakery",
+              "Four elements in under a minute."),
+        block("06", "Hosting and speed", p(
+            "Moving from my laptop to Azure meant learning servers, databases, DNS and SSL as I went. The dashboard was a lot.")),
+        single("images/cs/sojo-azure.webp", "Azure traffic charts, captioned pretty intimidating with a sweating emoji", maxw=626),
+        block("", "From 15-second page loads", p(
+            "Early on, pages took an agonizing 15 seconds to load. Getting that down took three things:") + ul(
+            "<strong>Caching</strong> with Comet Cache, so pages aren't rebuilt for every visit.",
+            "<strong>A CDN.</strong> After some trial and error, Akamai through Azure worked best.",
+            "<strong>Smaller files:</strong> compressed images, and combined, minified CSS and JavaScript.")),
+        scrollers([("sojo-temp", "Part I · temporary site", "Full homepage of the temporary SoJo site"),
+                   ("sojo-wordpress", "Part II · WordPress", "Full homepage of the SoJo WordPress site")],
+                  "Both homepages, top to bottom. Scroll inside each frame."),
+        block("", "What I learned", ul(
+            "Being both designer and developer isn't easier. I kept designing things I then had to build, and learned to get the structure working before polishing.",
+            "What happens behind the site matters as much as the page. Hosting, caching and image sizes are part of the experience.",
+            "A website is never finished. The best thing I could leave the team was a site they could change themselves.")),
+    ]),
+))
+
+PAGES.append(dict(
+    file="work-orobos.html", title="OROBOS", barcode="orobos",
+    meta_title="Orobos — Case Study · Brian Yom",
+    desc="Orobos: a performance outerwear brand built around the ouroboros. Identity, business plan, tech packs and a six-piece Fall/Winter 2015 line.",
+    og="images/cs/og-orobos.jpg",
+    kicker="Fashion startup", years="2014 → 2015",
+    lede="An athleisure and outerwear brand built around the ouroboros, the snake that eats its own tail. I took it from a symbol to a business plan, tech packs and a finished Fall/Winter line.",
+    tags=["CREATIVE DIRECTION", "FASHION", "BRANDING", "TECH PACKS"],
+    facts=[("Role", "Creative director &amp; designer"), ("Timeline", "2014 – 2015"),
+           ("Scope", "Brand, business plan, tech packs, outerwear"), ("Collection", "Fall/Winter 2015")],
+    cover=("orobos-lookbook", "Orobos FW 2015 lookbook page showing a navy hooded parka"),
+    body=lambda: "".join([
+        block("01", "The beginning &amp; the end", p(
+            "After college, I was lost. I went looking for an image that matched how I felt, and somewhere down a Pinterest rabbit hole I found this snake.",
+            "I was born in the year of the snake, so it had my attention. It's the ouroboros, or “tail eater,” an ancient Egyptian and Greek symbol of an endless cycle: creation out of destruction, life out of death.",
+            "<strong>If there is a beginning, there is an end. If there is an end, there is a beginning.</strong> Failure is part of the loop. You learn from it, pick up the pieces and start again. That idea became a clothing brand.")),
+        pair(("orobos-snake", "Engraving of an ouroboros, a snake eating its tail"),
+             ("orobos-logo", "Orobos logo: a ring formed by a simplified snake above the wordmark"),
+             "From the ouroboros to the Orobos mark.", "cs-marks"),
+        block("02", "From phone cases to clothing", p(
+            "I was working at an e-commerce company that sold phone cases. My boss came from the textile industry, and there were garments and samples everywhere. When I asked about them, he told me he wanted to start a clothing line.",
+            "I pitched a performance brand made with technical fabrics, and he invested. My father worked in textiles too, so I'd always been curious about apparel. We scrapped the phone cases and started a clothing company.",
+            "The idea was modern, functional clothing for men and women: <strong>classics reinvented in technical fabrics, made to last beyond the season.</strong> We'd start online, then grow into pop-ups and trade shows.")),
+        block("03", "Inspiration", p(
+            "I watched a lot of interviews with established designers. Alexander Wang stood out. Athleisure was taking off, and he was turning basketball shoes into handbags and cutting one-piece dresses from highly technical fabrics.")),
+        pair(("orobos-insp-bag", "A handbag built like a basketball shoe, shown above the shoe"),
+             ("orobos-insp-runway", "Collage of runway looks in mesh, neoprene and bonded fabrics"),
+             "Reference images, not Orobos work.", "cs-even"),
+        block("04", "Learning the business", p(
+            "The business plan was the biggest hurdle. I leaned on Google, a few friends in apparel, and my boss, who had sold garments to retailers like Macy's and Costco.")),
+        block("05", "Tech packs", p(
+            "A tech pack tells the factory exactly how to make a garment: every seam, stitch, zipper and label. Speccing all of it was slow work, but years in Illustrator helped. This one is for a men's softshell jacket.")),
+        fig("orobos-techpack", "Five tech pack pages for the M15005 softshell jacket, with measurements and stitch callouts",
+            "Softshell jacket M15005: front, details, back, lining and trims."),
+        block("06", "Materials", p(
+            "In industrial design, the material matters as much as the form. Clothing is the same. Every fabric has its own touch, drape and way of catching light, and the only way to learn them is to handle a lot of them. Luckily, I had racks of swatches to go through.",
+            "For performance wear, the choice came down to heat retention, sweat wicking and weatherproofing. We mostly used nylon, elastic and cotton blends, and neoprene.")),
+        block("07", "Fall/Winter 2015", p(
+            "We produced six outerwear pieces, four for men and two for women.")),
+        fig("orobos-parka", "Men's navy hooded parka, three views"),
+        fig("orobos-puffer", "Men's black quilted puffer jacket, three views"),
+        fig("orobos-leather", "Men's black field jacket with contrast shoulders, front and back"),
+        fig("orobos-arctic", "Men's black fur-trimmed parka, four views"),
+        single("images/cs/orobos-womens-short.webp", "Women's taupe cropped puffer jacket, front and back"),
+        fig("orobos-womens-long", "Women's grey fitted parka with fur-trimmed hood", "Pages from the FW 2015 lookbook."),
+    ]),
+))
+
 ORDER = ["work-floward.html", "work-bhf.html", "work-powers.html", "work-buildsheet.html", "work-ppc-engine.html"]
 NEXT = {f: ORDER[i + 1] for i, f in enumerate(ORDER[:-1])}
 NEXT[ORDER[-1]] = "work-pingstation.html"
+NEXT.update({"work-imperfect.html": "work-sojo.html", "work-sojo.html": "work-orobos.html",
+             "work-orobos.html": "work-floward.html"})
 TITLES = {pg["file"]: pg["title"] for pg in PAGES}
 TITLES["work-pingstation.html"] = "PING STATION"
 

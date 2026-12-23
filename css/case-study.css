@@ -52,6 +52,26 @@
 .cs-phones { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
 .cs-phones img { width: 260px; border-radius: 28px; border: 6px solid #111; }
 
+.cs-duo > div { min-width: 0; }
+.cs-duo .cs-kicker { margin-bottom: 10px; }
+.cs-even { align-items: stretch; }
+.cs-even img { height: 100%; object-fit: contain; background: #fff; }
+.cs-marks { max-width: 760px; margin: 0 auto; }
+.cs-marks img { padding: 32px; background: #fff; }
+.cs-marks + figcaption { text-align: center; }
+.cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cs-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.cs-grid img { aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+.cs-scroll { height: 640px; overflow-y: auto; border: 1px solid var(--cs-line); }
+.cs-scroll img { border: 0; }
+.cs-scroll:focus-visible { outline: 3px solid var(--cs-accent); outline-offset: 2px; }
+.cs-figure video { display: block; width: 100%; height: auto; border: 1px solid var(--cs-line); }
+
+/* ---------- part divider ---------- */
+.cs-part { max-width: var(--cs-max); margin: 0 auto 48px; text-align: center; }
+.cs-part h2 { font-family: "Otbrut Regular", sans-serif; text-transform: uppercase; font-weight: 400; font-size: clamp(44px, 8vw, 88px); line-height: 1; margin: 0 0 8px; color: var(--cs-accent); }
+.cs-part p { font-family: "Technotype 34", sans-serif; font-size: 18px; margin: 0; }
+
 /* ---------- small stats (only documented numbers) ---------- */
 .cs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: var(--cs-max); margin: 0 auto 88px; }
 .cs-stat { border: 1px solid var(--cs-line); padding: 20px; }
@@ -93,6 +113,10 @@
   .cs-facts > div:nth-child(2) { border-right: 0; }
   .cs-facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--cs-line); }
   .cs-duo, .cs-stats { grid-template-columns: 1fr; }
+  .cs-grid, .cs-grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cs-scroll { height: 460px; }
+  .cs-marks { grid-template-columns: 1fr 1fr; }
+  .cs-marks img { padding: 14px; }
   .cs-hero-top { flex-direction: column; align-items: flex-start; }
   .cs-phones img { width: 46%; border-width: 4px; border-radius: 18px; }
   .cs-barcode { font-size: 32px; }
