@@ -12,6 +12,54 @@
 .cs-page { background: var(--cs-bg); color: var(--cs-ink); padding-top: 110px; }
 .cs-page img { max-width: 100%; height: auto; }
 
+/* ---------- 3D scene above the title (js/hero.js) ---------- */
+.cs-page.has-3d { padding-top: 65px; }
+.cs-page .section-hero { position: relative; }
+.cs-page .hero-poster { max-width: none; height: 100%; }
+
+/* ---------- project card ---------- */
+.cs-card {
+  max-width: 860px; margin: 0 auto; color: #000; border: 2px solid #000;
+  background: #efefef url("../images/02-sm.jpg");
+  display: grid; grid-template-columns: 200px 1fr;
+  grid-template-areas: "bar bar" "logo role" "logo tags" "logo copy" "specs specs" "foot foot";
+  grid-template-rows: auto auto auto 1fr auto auto;
+}
+.cs-card p, .cs-card dl, .cs-card ul { margin: 0; }
+.cs-card > * { border-top: 1px solid #000; }
+.cs-card-bar { grid-area: bar; border-top: 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 24px; background: var(--cs-accent); mix-blend-mode: multiply; }
+.cs-card-bar h1, .cs-card-bar .cs-card-title { font-family: "Otbrut Regular", serif; font-weight: 400; font-size: clamp(30px, 5.4vw, 52px); line-height: 1; margin: 0; letter-spacing: 0; padding-top: .14em; text-transform: uppercase; }
+.cs-card-bar p:last-child { font-family: "Fk Raster Grostesk", sans-serif; font-size: clamp(17px, 2.6vw, 26px); letter-spacing: .08em; line-height: 1; white-space: nowrap; }
+.cs-card-logo { grid-area: logo; display: flex; align-items: center; justify-content: center; padding: 24px; border-right: 1px solid #000; }
+.cs-card-logo img { width: 136px; height: auto; mix-blend-mode: multiply; }
+.cs-card-role { grid-area: role; padding: 14px 24px; font-family: "Technotype 34", sans-serif; font-size: 18px; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
+.cs-card-tags { grid-area: tags; list-style: none; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 8px; padding: 12px 24px; }
+.cs-card-tags li { border: 1px solid #000; border-radius: 24px; padding: 5px 13px; font-family: "Technotype 34", sans-serif; font-size: 12px; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; }
+.cs-card-copy { grid-area: copy; padding: 20px 24px 24px; font-family: "Technotype 34", sans-serif; font-size: 18px; line-height: 1.5; }
+.cs-card-specs { grid-area: specs; display: grid; grid-template-columns: 1fr 1fr; }
+.cs-card-specs div { padding: 14px 24px 16px; }
+.cs-card-specs div + div { border-left: 1px solid #000; }
+.cs-card-specs dt { font-family: "Technotype 34", sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #555; margin-bottom: 4px; }
+.cs-card-specs dd { margin: 0; font-family: "Technotype 34", sans-serif; font-size: 15px; line-height: 1.4; }
+.cs-card-foot { grid-area: foot; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 12px 24px; }
+.cs-card-chips { display: flex; }
+.cs-card-chips i { width: 26px; height: 12px; }
+.cs-card-code { justify-self: end; font-family: "Libre Barcode 39", monospace; font-size: 30px; line-height: 1; height: 24px; overflow: hidden; white-space: nowrap; }
+@media (max-width: 600px) {
+  .cs-card { grid-template-columns: 104px 1fr; grid-template-areas: "bar bar" "logo role" "logo tags" "copy copy" "specs specs" "foot foot"; grid-template-rows: auto auto auto 1fr auto auto; }
+  .cs-card-bar { padding: 12px 14px; gap: 12px; }
+  .cs-card-logo { padding: 12px; }
+  .cs-card-logo img { width: 78px; }
+  .cs-card-role { padding: 12px 14px; font-size: 15px; }
+  .cs-card-tags { padding: 10px 14px; gap: 6px; }
+  .cs-card-tags li { padding: 4px 9px; font-size: 11px; }
+  .cs-card-copy { padding: 16px 14px 18px; font-size: 16px; }
+  .cs-card-specs div { padding: 12px 14px 14px; }
+  .cs-card-foot { padding: 10px 14px; }
+  .cs-card-chips i { width: 20px; }
+  .cs-card-code { font-size: 22px; height: 18px; }
+}
+
 /* ---------- hero ---------- */
 .cs-hero { max-width: var(--cs-max); margin: 0 auto 80px; padding: 0 24px; }
 .cs-hero-frame { border: 1px solid var(--cs-line); padding: 12px; }
@@ -51,6 +99,26 @@
 .cs-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .cs-phones { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
 .cs-phones img { width: 260px; border-radius: 28px; border: 6px solid #111; }
+
+.cs-duo > div { min-width: 0; }
+.cs-duo .cs-kicker { margin-bottom: 10px; }
+.cs-even { align-items: stretch; }
+.cs-even img { height: 100%; object-fit: contain; background: #fff; }
+.cs-marks { max-width: 760px; margin: 0 auto; }
+.cs-marks img { padding: 32px; background: #fff; }
+.cs-marks + figcaption { text-align: center; }
+.cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cs-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.cs-grid img { aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+.cs-scroll { height: 640px; overflow-y: auto; border: 1px solid var(--cs-line); }
+.cs-scroll img { border: 0; }
+.cs-scroll:focus-visible { outline: 3px solid var(--cs-accent); outline-offset: 2px; }
+.cs-figure video { display: block; width: 100%; height: auto; border: 1px solid var(--cs-line); }
+
+/* ---------- part divider ---------- */
+.cs-part { max-width: var(--cs-max); margin: 0 auto 48px; text-align: center; }
+.cs-part h2 { font-family: "Otbrut Regular", sans-serif; text-transform: uppercase; font-weight: 400; font-size: clamp(44px, 8vw, 88px); line-height: 1; margin: 0 0 8px; color: var(--cs-accent); }
+.cs-part p { font-family: "Technotype 34", sans-serif; font-size: 18px; margin: 0; }
 
 /* ---------- small stats (only documented numbers) ---------- */
 .cs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: var(--cs-max); margin: 0 auto 88px; }
@@ -93,6 +161,10 @@
   .cs-facts > div:nth-child(2) { border-right: 0; }
   .cs-facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--cs-line); }
   .cs-duo, .cs-stats { grid-template-columns: 1fr; }
+  .cs-grid, .cs-grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cs-scroll { height: 460px; }
+  .cs-marks { grid-template-columns: 1fr 1fr; }
+  .cs-marks img { padding: 14px; }
   .cs-hero-top { flex-direction: column; align-items: flex-start; }
   .cs-phones img { width: 46%; border-width: 4px; border-radius: 18px; }
   .cs-barcode { font-size: 32px; }
