@@ -81,7 +81,34 @@ def stats(items):
     return f'<div class="cs-wrap"><div class="cs-stats">{s}</div></div>'
 
 
-def id_card(pg):
+def rolodex(pg):
+    """The project card on a rolodex, with the other cards that have one stacked behind it."""
+    deck = [x for x in PAGES if x.get("card")]
+    at = deck.index(pg)
+    cards = ""
+    for k in range(len(deck)):  # k = how far back the card sits
+        i = (at + k) % len(deck)
+        x = deck[i]
+        turn = "prev" if k == len(deck) - 1 else "next"
+        tab = (f'<span class="rolo-tab">{x["title"]}</span>' if k == 0 else
+               f'<a class="rolo-tab" href="{x["file"]}" data-turn="{turn}">{x["title"]}</a>')
+        cards += (f'<div class="rolo-card{" is-front" if k == 0 else ""}" data-page="{x["file"]}" '
+                  f'style="--k:{k};--slot:{i}">{tab}{id_card(x, front=k == 0)}</div>')
+    prev, nxt = deck[at - 1], deck[(at + 1) % len(deck)]
+    ring = ('<svg class="rolo-ring" style="--at:{}" viewBox="0 0 34 66" aria-hidden="true">'
+            '<rect x="12" y="7" width="10" height="51" rx="5" fill="none" stroke="#000" stroke-width="8"/>'
+            '<rect x="12" y="7" width="10" height="51" rx="5" fill="none" stroke="#c9c9c9" stroke-width="5"/>'
+            '<path d="M11 50V13a5 5 0 0 1 5-6" fill="none" stroke="#fff" stroke-width="1.5"/></svg>')
+    return (
+        f'<div class="rolo-wrap"><div class="rolo"><div class="rolo-deck">{cards}</div>'
+        f'<nav class="rolo-axle" aria-label="Turn the rolodex">'
+        f'<a class="rolo-knob" href="{prev["file"]}" data-turn="prev" aria-label="Previous card: {prev["title"].title()}"><span>←</span></a>'
+        f'<span class="rolo-rod"></span>'
+        f'<a class="rolo-knob" href="{nxt["file"]}" data-turn="next" aria-label="Next card: {nxt["title"].title()}"><span>→</span></a>'
+        f'{ring.format(".26")}{ring.format(".74")}</nav></div></div>')
+
+
+def id_card(pg, front=True):
     """The site's project card: paper, orange title bar, logo box, specs, chips and barcode."""
     c = pg["card"]
     w, h = dims(c["logo"])
@@ -92,8 +119,8 @@ def id_card(pg):
     specs = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts.items())
     chips = "".join(f'<i style="background:{x}"></i>' for x in c["colors"])
     return (
-        f'<header class="cs-card-wrap"><div class="cs-card">'
-        f'<div class="cs-card-bar"><h1>{pg["title"]}</h1><p>{pg["years"]}</p></div>'
+        f'<{"header" if front else "div aria-hidden=" + chr(34) + "true" + chr(34)} class="cs-card">'
+        f'<div class="cs-card-bar">{f"<h1>{pg['title']}</h1>" if front else f"<p class='cs-card-title'>{pg['title']}</p>"}<p>{pg["years"]}</p></div>'
         f'<div class="cs-card-logo"><img src="{c["logo"]}" width="{w}" height="{h}" alt="{html.escape(c["alt"])}"/></div>'
         f'<p class="cs-card-role"><b>Role</b>: {role}</p>'
         f'<ul class="cs-card-tags">{tags}</ul>'
@@ -103,7 +130,7 @@ def id_card(pg):
         f'<img src="images/icon_centermark.svg" width="20" height="20" alt=""/>'
         # Code 39 needs capitals and a * at each end to be readable by a scanner
         f'<span class="cs-card-code">*{pg["barcode"].upper()}*</span></div>'
-        f'</div></header>')
+        f'</{"header" if front else "div"}>')
 
 
 def note(text):
@@ -567,6 +594,9 @@ def build(pg):
     # drop what only the Next Retail page needs
     h = re.sub(r'<link [^>]*nextretail/hero-poster[^>]*>|<link [^>]*css/nextretail\.css[^>]*>|<script src="js/(?:nextretail|room)\.js[^>]*></script>', "", h)
     h += '<link rel="stylesheet" href="css/case-study.css"/>'
+    if pg.get("card"):
+        h += '<link rel="stylesheet" href="css/rolodex.css"/><script src="js/rolodex.js" defer></script>'
+        h += "".join(f'<link rel="prefetch" href="{x["file"]}"/>' for x in PAGES if x.get("card") and x is not pg)
     hero = ""
     if pg.get("hero"):  # rotating 3D scene from heroes/<name>.bin, drawn by js/hero.js
         h += '<script src="js/hero.js" type="module"></script>'
@@ -584,7 +614,7 @@ def build(pg):
              f'width="{w}" height="{hh}" fetchpriority="high" alt="{html.escape(calt)}"/>')
     nxt = NEXT[pg["file"]]
     if pg.get("card"):
-        intro = f'{id_card(pg)}<figure class="cs-figure cs-wrap">{cover}</figure>'
+        intro = f'{rolodex(pg)}<figure class="cs-figure cs-wrap">{cover}</figure>'
     else:
         intro = (
             f'<header class="cs-hero"><div class="cs-hero-frame">'

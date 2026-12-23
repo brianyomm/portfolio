@@ -18,7 +18,6 @@
 .cs-page .hero-poster { max-width: none; height: 100%; }
 
 /* ---------- project card ---------- */
-.cs-card-wrap { padding: 0 24px; margin: 24px auto 72px; }
 .cs-card {
   max-width: 860px; margin: 0 auto; color: #000; border: 2px solid #000;
   background: #efefef url("../images/02-sm.jpg");
@@ -29,12 +28,12 @@
 .cs-card p, .cs-card dl, .cs-card ul { margin: 0; }
 .cs-card > * { border-top: 1px solid #000; }
 .cs-card-bar { grid-area: bar; border-top: 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 24px; background: var(--cs-accent); mix-blend-mode: multiply; }
-.cs-card-bar h1 { font-family: "Otbrut Regular", serif; font-weight: 400; font-size: clamp(30px, 5.4vw, 52px); line-height: 1; margin: 0; padding-top: .14em; text-transform: uppercase; }
-.cs-card-bar p { font-family: "Fk Raster Grostesk", sans-serif; font-size: clamp(17px, 2.6vw, 26px); letter-spacing: .08em; line-height: 1; white-space: nowrap; }
+.cs-card-bar h1, .cs-card-bar .cs-card-title { font-family: "Otbrut Regular", serif; font-weight: 400; font-size: clamp(30px, 5.4vw, 52px); line-height: 1; margin: 0; letter-spacing: 0; padding-top: .14em; text-transform: uppercase; }
+.cs-card-bar p:last-child { font-family: "Fk Raster Grostesk", sans-serif; font-size: clamp(17px, 2.6vw, 26px); letter-spacing: .08em; line-height: 1; white-space: nowrap; }
 .cs-card-logo { grid-area: logo; display: flex; align-items: center; justify-content: center; padding: 24px; border-right: 1px solid #000; }
 .cs-card-logo img { width: 136px; height: auto; mix-blend-mode: multiply; }
 .cs-card-role { grid-area: role; padding: 14px 24px; font-family: "Technotype 34", sans-serif; font-size: 18px; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
-.cs-card-tags { grid-area: tags; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 24px; }
+.cs-card-tags { grid-area: tags; list-style: none; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 8px; padding: 12px 24px; }
 .cs-card-tags li { border: 1px solid #000; border-radius: 24px; padding: 5px 13px; font-family: "Technotype 34", sans-serif; font-size: 12px; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; }
 .cs-card-copy { grid-area: copy; padding: 20px 24px 24px; font-family: "Technotype 34", sans-serif; font-size: 18px; line-height: 1.5; }
 .cs-card-specs { grid-area: specs; display: grid; grid-template-columns: 1fr 1fr; }
@@ -47,8 +46,7 @@
 .cs-card-chips i { width: 26px; height: 12px; }
 .cs-card-code { justify-self: end; font-family: "Libre Barcode 39", monospace; font-size: 30px; line-height: 1; height: 24px; overflow: hidden; white-space: nowrap; }
 @media (max-width: 600px) {
-  .cs-card-wrap { padding: 0 12px; margin-bottom: 48px; }
-  .cs-card { grid-template-columns: 104px 1fr; grid-template-areas: "bar bar" "logo role" "logo tags" "copy copy" "specs specs" "foot foot"; grid-template-rows: none; }
+  .cs-card { grid-template-columns: 104px 1fr; grid-template-areas: "bar bar" "logo role" "logo tags" "copy copy" "specs specs" "foot foot"; grid-template-rows: auto auto auto 1fr auto auto; }
   .cs-card-bar { padding: 12px 14px; gap: 12px; }
   .cs-card-logo { padding: 12px; }
   .cs-card-logo img { width: 78px; }
