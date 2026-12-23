@@ -2071,6 +2071,13 @@ img.img-100 {
 .mosaic-lg {
   grid-area: span 2 / span 2;
 }
+/* while js/mosaic.js is placing the tiles */
+.mosaic.is-live {
+  display: block;
+}
+.mosaic.is-live .mosaic-tile {
+  grid-area: auto;
+}
 .mosaic-tile img {
   display: block;
   width: 100%;
