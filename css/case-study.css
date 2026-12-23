@@ -12,6 +12,12 @@
 .cs-page { background: var(--cs-bg); color: var(--cs-ink); padding-top: 110px; }
 .cs-page img { max-width: 100%; height: auto; }
 
+/* ---------- 3D scene above the title (js/hero.js) ---------- */
+.cs-page.has-3d { padding-top: 65px; }
+.cs-page .section-hero { position: relative; }
+.cs-page .hero-poster { max-width: none; height: 100%; }
+.has-3d .cs-hero { margin-top: 24px; }
+
 /* ---------- hero ---------- */
 .cs-hero { max-width: var(--cs-max); margin: 0 auto 80px; padding: 0 24px; }
 .cs-hero-frame { border: 1px solid var(--cs-line); padding: 12px; }
