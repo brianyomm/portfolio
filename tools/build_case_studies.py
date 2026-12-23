@@ -81,6 +81,31 @@ def stats(items):
     return f'<div class="cs-wrap"><div class="cs-stats">{s}</div></div>'
 
 
+def id_card(pg):
+    """The site's project card: paper, orange title bar, logo box, specs, chips and barcode."""
+    c = pg["card"]
+    w, h = dims(c["logo"])
+    facts = dict(pg["facts"])
+    role = facts.pop("Role")
+    facts.pop("Timeline")  # already in the title bar
+    tags = "".join(f"<li>{t}</li>" for t in pg["tags"])
+    specs = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts.items())
+    chips = "".join(f'<i style="background:{x}"></i>' for x in c["colors"])
+    return (
+        f'<header class="cs-card-wrap"><div class="cs-card">'
+        f'<div class="cs-card-bar"><h1>{pg["title"]}</h1><p>{pg["years"]}</p></div>'
+        f'<div class="cs-card-logo"><img src="{c["logo"]}" width="{w}" height="{h}" alt="{html.escape(c["alt"])}"/></div>'
+        f'<p class="cs-card-role"><b>Role</b>: {role}</p>'
+        f'<ul class="cs-card-tags">{tags}</ul>'
+        f'<p class="cs-card-copy">{pg["lede"]}</p>'
+        f'<dl class="cs-card-specs">{specs}</dl>'
+        f'<div class="cs-card-foot" aria-hidden="true"><span class="cs-card-chips">{chips}</span>'
+        f'<img src="images/icon_centermark.svg" width="20" height="20" alt=""/>'
+        # Code 39 needs capitals and a * at each end to be readable by a scanner
+        f'<span class="cs-card-code">*{pg["barcode"].upper()}*</span></div>'
+        f'</div></header>')
+
+
 def note(text):
     return f'<p class="cs-note cs-wrap">{text}</p>'
 
@@ -356,6 +381,7 @@ PAGES.append(dict(
     meta_title="Imperfect — Case Study · Brian Yom",
     desc="Imperfect: a clothing brand by a recovering perfectionist. Identity, garments, posters and street campaign built around one line: imperfect is okay.",
     og="images/cs/og-imperfect.jpg", hero="imperfect",
+    card=dict(logo="heroes/imperfect-logo.webp", alt="Imperfect logo", colors=["#000dff", "#000dff", "#0b0b0d", "#d8d8d8"]),
     kicker="Personal brand", years="2022 → 2023",
     lede="A clothing brand from a struggling perfectionist. Imperfect is a reminder, to me first, that being imperfect is perfectly okay.",
     tags=["FASHION", "BRANDING", "GRAPHIC DESIGN", "ART DIRECTION"],
@@ -402,6 +428,7 @@ PAGES.append(dict(
     meta_title="SoJo Spa Club — Case Study · Brian Yom",
     desc="Two websites for SoJo Spa Club, a 140,000 sq ft Korean spa facing Manhattan: a 25-page site designed and built in two weeks, then a WordPress rebuild on Azure.",
     og="images/cs/og-sojo.jpg", hero="sojo",
+    card=dict(logo="heroes/sojo-logo.webp", alt="SoJo Spa Club logo", colors=["#0ab0e0", "#0671b1", "#d5b79b", "#c6d31e"]),
     kicker="Client work · two sites", years="2017 → 2018",
     lede="SoJo is a 140,000 sq ft Korean spa in Edgewater, NJ, looking out over Manhattan. I was the only designer and developer on its website, twice: a temporary site for the grand opening, then the WordPress site that replaced it.",
     tags=["WEB DESIGN", "UIUX", "FRONT END", "WORDPRESS", "AZURE"],
@@ -464,6 +491,7 @@ PAGES.append(dict(
     meta_title="Orobos — Case Study · Brian Yom",
     desc="Orobos: a performance outerwear brand built around the ouroboros. Identity, business plan, tech packs and a six-piece Fall/Winter 2015 line.",
     og="images/cs/og-orobos.jpg", hero="orobos",
+    card=dict(logo="heroes/orobos-logo.webp", alt="Orobos logo", colors=["#959292", "#48485f", "#1c140e", "#d8d8d8"]),
     kicker="Fashion startup", years="2014 → 2015",
     lede="An athleisure and outerwear brand built around the ouroboros, the snake that eats its own tail. I took it from a symbol to a business plan, tech packs and a finished Fall/Winter line.",
     tags=["CREATIVE DIRECTION", "FASHION", "BRANDING", "TECH PACKS"],
@@ -555,14 +583,20 @@ def build(pg):
              f'images/cs/{cname}-1600.webp 1600w" sizes="(max-width: 1128px) calc(100vw - 74px), 1054px" '
              f'width="{w}" height="{hh}" fetchpriority="high" alt="{html.escape(calt)}"/>')
     nxt = NEXT[pg["file"]]
+    if pg.get("card"):
+        intro = f'{id_card(pg)}<figure class="cs-figure cs-wrap">{cover}</figure>'
+    else:
+        intro = (
+            f'<header class="cs-hero"><div class="cs-hero-frame">'
+            f'<div class="cs-hero-top"><p class="cs-kicker">{pg["kicker"]}</p><p class="cs-years">{pg["years"]}</p></div>'
+            f'<h1 class="cs-title">{pg["title"]}</h1><p class="cs-lede">{pg["lede"]}</p>'
+            f'<div class="cs-tags">{tags}</div>{cover}<p class="cs-barcode" aria-hidden="true">{pg["barcode"]}</p>'
+            f'</div></header>'
+            f'<div class="cs-wrap"><dl class="cs-facts">{facts}</dl></div>'
+        )
     body = (
         f'<body class="body">{navbar}<main class="cs-page{" has-3d" if hero else ""}">{hero}'
-        f'<header class="cs-hero"><div class="cs-hero-frame">'
-        f'<div class="cs-hero-top"><p class="cs-kicker">{pg["kicker"]}</p><p class="cs-years">{pg["years"]}</p></div>'
-        f'<h1 class="cs-title">{pg["title"]}</h1><p class="cs-lede">{pg["lede"]}</p>'
-        f'<div class="cs-tags">{tags}</div>{cover}<p class="cs-barcode" aria-hidden="true">{pg["barcode"]}</p>'
-        f'</div></header>'
-        f'<div class="cs-wrap"><dl class="cs-facts">{facts}</dl></div>'
+        f'{intro}'
         f'{pg["body"]()}'
         f'<nav class="cs-next cs-wrap" aria-label="Next project"><a href="index.html#work-grid" class="link">← ALL WORK</a>'
         f'<a href="{nxt}"><span class="cs-kicker">Next project →</span><br/><span class="cs-next-title">{TITLES[nxt]}</span></a></nav>'
