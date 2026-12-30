@@ -500,7 +500,7 @@ figcaption {
 }
 .section-about {
   background-color: var(--white);
-  background-image: url("../images/blueBlurBg.jpg");
+  background-image: url("../images/blueBlurBg.webp");
   background-position: 50% center;
   background-repeat: no-repeat;
   background-size: contain;

@@ -1,0 +1,84 @@
+/* The project cards as a desk rolodex. Markup: tools/build_case_studies.py. Motion: js/rolodex.js. */
+.rolo-wrap { padding: 0 24px; margin: 8px auto 88px; overflow-x: clip; } /* a falling card is briefly wider than the page */
+.rolo { --step: 34px; --lift: 0px; position: relative; max-width: 860px; margin: 0 auto; padding-top: calc(var(--step) * 2 + 34px); }
+.rolo-deck { position: relative; display: grid; perspective: 1500px; perspective-origin: 50% 10%; }
+
+/* ---------- one card on the stack; --k is how far back it sits ---------- */
+.rolo-card {
+  grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; position: relative;
+  z-index: calc(10 - var(--k));
+  transform: translateY(calc(var(--k) * var(--step) * -1 - var(--lift))) scale(calc(1 - var(--k) * .018));
+  transform-origin: 50% calc(100% + 24px);
+  filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 -3px 5px rgba(0, 0, 0, .16));
+  transition: transform .28s cubic-bezier(.2, .8, .3, 1);
+}
+.rolo-card:not(.is-front):has(.rolo-tab:hover, .rolo-tab:focus-visible) { --lift: 9px; }
+.rolo-card .cs-card {
+  flex: 1; width: 100%; max-width: none; position: relative; overflow: hidden;
+  border: 1.5px solid #000; border-radius: 12px 12px 5px 5px; padding-bottom: 42px;
+  --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M12 34V23H9a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5H25a5 5 0 0 1 5 5V18a5 5 0 0 1-5 5H22V34Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--notch) 26% 100% / 34px 34px no-repeat, var(--notch) 74% 100% / 34px 34px no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: var(--notch) 26% 100% / 34px 34px no-repeat, var(--notch) 74% 100% / 34px 34px no-repeat, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* light catches the top edge and falls off toward the axle; the notches get an ink outline */
+.rolo-card .cs-card::after {
+  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M12 35V23H9a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5H25a5 5 0 0 1 5 5V18a5 5 0 0 1-5 5H22V35' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
+  content: ""; position: absolute; inset: 0; border: 0; pointer-events: none;
+  background:
+    var(--edge) 26% 100% / 34px 34px no-repeat, var(--edge) 74% 100% / 34px 34px no-repeat,
+    linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 4px, transparent 62%, rgba(0, 0, 0, .13));
+}
+/* cards further back sit in shade */
+.rolo-card:not(.is-front) .cs-card::before { content: ""; position: absolute; inset: 0; z-index: 1; border: 0; background: rgba(40, 34, 28, calc(var(--k) * .07)); pointer-events: none; transition: opacity .3s; }
+.rolo-card .cs-card-bar > * { transition: opacity .15s; }
+.rolo-card:not(.is-front):not(.is-coming) .cs-card-bar > * { opacity: 0; }
+.rolo .cs-card-foot { border-bottom: 1px solid #000; }
+
+/* ---------- index tabs: every project keeps its own slot ---------- */
+.rolo-tab {
+  position: relative; z-index: 1; align-self: flex-start; box-sizing: border-box; width: 27%; height: 34px; margin: 0 0 -1.5px calc(4% + var(--slot) * 32.5%);
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 3px 8px 0;
+  border: 1.5px solid #000; border-bottom: 0; border-radius: 9px 9px 0 0;
+  background: #e9e7e3 url("../images/02-sm.jpg"); color: #000; text-decoration: none;
+  font-family: "Technotype 34", sans-serif; font-size: 14px; line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+}
+.rolo-card .rolo-tab { transition: background-color .25s; }
+.is-front .rolo-tab, .is-coming .rolo-tab { background: #ec4e02; }
+.turn-prev .is-front .rolo-tab { background: #e9e7e3 url("../images/02-sm.jpg"); }
+a.rolo-tab:hover { background: #fff; }
+.rolo a:focus-visible { outline: 3px solid #000dff; outline-offset: 2px; }
+
+/* ---------- axle, rings and knobs ---------- */
+.rolo-axle { position: relative; z-index: 20; height: 62px; margin: -7px -34px 0; display: flex; align-items: center; pointer-events: none; }
+.rolo-rod { flex: 1; height: 18px; border: 1.5px solid #000; border-width: 1.5px 0; background: linear-gradient(#8f8f8f, #fff 28%, #d9d9d9 52%, #6f6f6f); }
+.rolo-knob {
+  pointer-events: auto; width: 34px; height: 62px; box-sizing: border-box; border: 1.5px solid #000; border-radius: 7px; position: relative;
+  background: linear-gradient(rgba(0, 0, 0, .75), rgba(255, 255, 255, .28) 30%, transparent 55%, rgba(0, 0, 0, .7)), repeating-linear-gradient(#2a2a2a 0 5px, #0a0a0a 5px 7px) 0 0 / 100% 7px;
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.rolo-knob span { width: 22px; height: 22px; border-radius: 50%; background: var(--cs-accent); border: 1.5px solid #000; color: #000; display: grid; place-items: center; font: 400 14px/1 "Technotype 34", sans-serif; }
+.rolo-knob:hover span { background: #fff; }
+.rolo-ring { position: absolute; top: -27px; width: 34px; height: 66px; left: calc(34px + (100% - 102px) * var(--at)); }
+
+/* ---------- turning ---------- */
+.rolo.is-turning .rolo-card { transition: transform .5s cubic-bezier(.3, .6, .3, 1); }
+.rolo.turn-next .is-front { z-index: 15; animation: rolo-fall .62s cubic-bezier(.5, .05, .75, .6) forwards; }
+.rolo.turn-prev .is-coming { z-index: 15; animation: rolo-rise .7s cubic-bezier(.2, .7, .3, 1) forwards; }
+.rolo.is-turning .is-coming .cs-card::before { opacity: 0; }
+.rolo.is-turning .rolo-knob { animation: rolo-knob .6s linear; }
+.rolo.turn-prev .rolo-knob { animation-direction: reverse; }
+.rolo.is-waiting .is-front { transform: rotateX(-88deg); opacity: 0; }
+.rolo.is-dealt .is-front { z-index: 15; animation: rolo-rise .85s cubic-bezier(.2, .7, .3, 1); }
+@keyframes rolo-fall { 85% { opacity: 1; } to { transform: rotateX(-88deg); opacity: 0; } }
+@keyframes rolo-rise { 0% { transform: rotateX(-88deg); opacity: 0; } 12% { opacity: 1; } 72% { transform: rotateX(5deg); } 100% { transform: none; opacity: 1; } }
+@keyframes rolo-knob { to { background-position: 0 0, 0 70px; } }
+
+@media (max-width: 940px) { .rolo-axle { margin-inline: 0; } .rolo-knob { width: 30px; } .rolo-ring { left: calc((100% - 34px) * var(--at)); } }
+@media (max-width: 600px) {
+  .rolo-wrap { padding: 0 12px; margin-bottom: 56px; }
+  .rolo { --step: 28px; }
+  .rolo-tab { width: 30.5%; margin-left: calc(2% + var(--slot) * 32.7%); height: 30px; font-size: 11px; letter-spacing: .02em; padding: 3px 3px 0; }
+}
+@media print { .rolo-card:not(.is-front), .rolo-axle { display: none; } }

@@ -44,14 +44,26 @@ Full-scale platform design and project leadership for the arts community.
 **Tags:** UI/UX, Branding, Front End
 Complete digital retail experience from brand identity to implementation.
 
+### Imperfect
+**Tags:** Fashion, Branding, Graphic Design
+A clothing brand by a recovering perfectionist.
+
+### SoJo Spa Club
+**Tags:** Web design, WordPress, Azure
+Two websites for a 140,000 sq ft Korean spa.
+
+### Orobos
+**Tags:** Fashion, Branding, Tech packs
+A performance outerwear brand built around the ouroboros.
+
 ### Passion Projects
 **Tags:** 3D, Graphic Design
 Personal explorations in 3D modeling, graphic design, and visual storytelling.
 
 ## Editing the newer case studies
 
-`work-floward.html`, `work-bhf.html`, `work-powers.html`, `work-buildsheet.html` and `work-ppc-engine.html`
-are generated. Edit the content in `tools/build_case_studies.py`, then run:
+`work-floward.html`, `work-bhf.html`, `work-powers.html`, `work-buildsheet.html`, `work-ppc-engine.html`,
+`work-imperfect.html`, `work-sojo.html` and `work-orobos.html` are generated. Edit the content in `tools/build_case_studies.py`, then run:
 
 ```
 python3 tools/build_case_studies.py
